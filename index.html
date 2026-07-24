@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Pestañería — Beauty Studio by Andrea Vergara</title>
+<meta name="description" content="La Pestañería, beauty studio de Andrea Vergara. Extensiones de pestañas, lifting, diseño de cejas. Sacá tu turno online.">
+
+<!--
+  ============================================================
+  GUÍA RÁPIDA PARA EDITAR ESTA PÁGINA (no hace falta saber programar):
+
+  1. NÚMERO DE WHATSAPP Y LINK DE MERCADOPAGO:
+     Buscar el bloque "CONFIGURACIÓN" al principio de la etiqueta <script>
+     al final del archivo y reemplazar WHATSAPP_NUMBER y MERCADOPAGO_LINK.
+
+  2. FOTOS: Todos los recuadros son placeholders.
+     - Las fotos de Andrea (portada y "Sobre Andrea") están pensadas para
+       fotos en PNG SIN FONDO (recortadas). Reemplazá el <div class="cutout-placeholder">
+       por <img src="img/andrea.png" class="cutout-img" alt="Andrea Vergara">
+       (podés recortar el fondo gratis en remove.bg o similar).
+     - Las fotos del local ("Nuestro espacio") y la galería son fotos comunes:
+       reemplazá cada <div class="ph ..."> o <div class="venue-ph ..."> por
+       <img src="img/nombre-de-la-foto.jpg" alt="descripción">
+     (crear una carpeta "img" al lado de este archivo y poner las fotos ahí).
+
+  3. TEXTOS: todo el texto de ejemplo (bio, servicios, precios, equipo) se
+     puede editar directamente, está marcado con la palabra EDITAR en el
+     código (buscala con Ctrl+F si usás un editor de texto).
+
+  4. NAVEGACIÓN: la página funciona como una app de una sola pantalla por
+     vez. Cada tarjeta del inicio (data-screen="screen-xxx") muestra una
+     "pantalla" distinta y el botón de flecha arriba vuelve al inicio.
+
+  5. ESTA ES LA VERSIÓN CON LOS COLORES DEL MANUAL DE MARCA (oro, rosa
+     palo, crema y malva). La otra carpeta tiene la versión oscura/neón.
+  ============================================================
+-->
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Jost:wght@300;400;500;600;700&display=swap');
+
+  :root{
+    --gold: #b6a585;
+    --taupe: #c9afb3;
+    --blush: #f6e9ec;
+    --cream: #faf6f0;
+    --cream-gold: #f4ecd9;
+    --pink-light: #e7bfc7;
+    --rose: #c17d92;
+    --rose-dark: #9c5c72;
+    --mauve-dark: #6e4552;
+    --text: #4a3a3e;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(110, 69, 82, 0.12);
+    --radius: 22px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html, body{ width:100%; overflow-x: hidden; }
+  html{ scroll-behavior: smooth; }
+  body{
+    font-family: 'Jost', sans-serif;
+    color: var(--text);
+    background: #efe6e7;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color: inherit; text-decoration: none; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; }
+
+  /* App-shell: centra todo en una columna angosta tipo "app de celular",
+     incluso en pantallas grandes, para que se parezca a los ejemplos. */
+  .app-shell{
+    max-width: 460px; width:100%; margin: 0 auto; background: var(--cream);
+    min-height: 100vh; position: relative; overflow-x:hidden;
+  }
+  @media(min-width: 500px){
+    .app-shell{ box-shadow: 0 0 60px rgba(74,58,62,.18); }
+  }
+
+  .container{ padding: 0 22px; max-width:100%; }
+
+  h1,h2,h3,h4{ font-family:'Jost', sans-serif; font-weight:500; color: var(--mauve-dark); }
+  .eyebrow{
+    display:inline-block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--rose-dark); font-weight: 600; margin-bottom: 10px;
+  }
+  .section-title{ font-size: clamp(1.3rem, 6vw, 1.55rem); margin-bottom: 6px; }
+  .section-sub{ color: var(--taupe); font-size: .92rem; max-width: 420px; margin-bottom: 30px; }
+
+  .divider{ display:flex; align-items:center; justify-content:center; gap:14px; margin: 18px 0; }
+  .divider span{ height:1px; width:40px; background: var(--gold); display:block; }
+  .divider svg{ width:20px; height:20px; flex-shrink:0; color: var(--gold); }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding: 15px 22px; border-radius: 50px; font-size: .92rem; font-weight:500;
+    letter-spacing: .01em; cursor:pointer; border: 1.5px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    text-align:center; line-height:1.25; width:100%;
+  }
+  .btn:active{ transform: scale(.97); }
+  .btn-primary{ background: var(--rose-dark); color: var(--white); box-shadow: var(--shadow); }
+  .btn-primary:hover{ background: var(--mauve-dark); }
+  .btn-outline{ background: transparent; border-color: var(--rose-dark); color: var(--rose-dark); }
+  .btn-outline:hover{ background: var(--blush); }
+  .btn-auto{ width:auto; }
+  .btn-lg{ padding: 17px 24px; font-size: .98rem; }
+
+  /* ---------- Topbar (persistente, siempre visible) ---------- */
+  .topbar{
+    position: sticky; top:0; z-index: 500; display:flex; align-items:center;
+    gap:10px; padding: 16px 18px; background: rgba(250,246,240,.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(182,165,133,.25);
+  }
+  .back-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--gold); background: var(--white);
+    display:flex; align-items:center; justify-content:center; color: var(--rose-dark); flex-shrink:0; cursor:pointer;
+    visibility:hidden;
+  }
+  .back-btn svg{ width:18px; height:18px; }
+  .topbar-title{
+    flex:1; text-align:center; font-weight:500; color: var(--mauve-dark); font-size:.98rem;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .topbar-title.is-logo{ font-family:'Alex Brush', cursive; font-size:1.7rem; color: var(--rose-dark); }
+  .topbar-spacer{ width:38px; flex-shrink:0; }
+
+  /* ---------- Pantallas (screens) ---------- */
+  .screen{ display:none; }
+  .screen.active{ display:block; animation: screenIn .32s ease; }
+  @keyframes screenIn{ from{ opacity:0; transform: translateY(10px);} to{ opacity:1; transform:none; } }
+
+  /* ---------- Fotos "sin fondo" (PNG recortado), flotando sobre la página ---------- */
+  .cutout-stage{
+    position:relative; width:100%; min-height: 320px; display:flex; flex-direction:column;
+    align-items:center; justify-content:flex-end; padding: 40px 20px 8px; overflow:hidden;
+    background: linear-gradient(180deg, var(--blush), var(--cream) 88%);
+  }
+  .cutout-stage.compact{ min-height: 260px; padding-top: 26px; border-radius: var(--radius); margin-bottom: 22px; }
+  /* EDITAR: fondo de la pantalla de inicio. Es una foto random de placeholder;
+     reemplazala por una foto real del local subiéndola a la carpeta "img" y
+     cambiando la url('https://picsum.photos/...') de abajo por url('img/tu-foto.jpg'). */
+  .cutout-stage.hero-bg{
+    background-image: linear-gradient(180deg, rgba(110,69,82,.4), rgba(250,246,240,.94) 92%),
+      url('https://picsum.photos/seed/lapestaneria/900/1100');
+    background-size: cover; background-position: center;
+  }
+  .stage-blob{
+    position:absolute; width:230px; height:230px; border-radius:50%; top:14px; left:50%;
+    transform:translateX(-50%); background: radial-gradient(circle, var(--pink-light) 0%, transparent 72%);
+    opacity:.85; z-index:0;
+  }
+  .deco-eye{ position:absolute; width:26px; height:26px; color: var(--gold); opacity:.55; z-index:0; }
+  .deco-eye svg{ width:100%; height:100%; }
+  .deco-1{ top:26px; left:12%; transform:rotate(-8deg); }
+  .deco-2{ bottom:60px; right:10%; transform:rotate(10deg); }
+  .cutout-placeholder{
+    position:relative; z-index:1; width:130px; color: var(--rose-dark); opacity:.85;
+    filter: drop-shadow(0 16px 16px rgba(74,58,62,.28));
+  }
+  .cutout-img{
+    position:relative; z-index:1; max-height: 320px; width:auto; margin:0 auto;
+    filter: drop-shadow(0 16px 16px rgba(74,58,62,.28));
+  }
+  .ph-tag{
+    position:relative; z-index:1; font-size:.68rem; letter-spacing:.02em; margin-top:12px;
+    background: rgba(74,58,62,.45); color:#fff; padding:5px 12px; border-radius:50px; text-align:center;
+  }
+
+  /* ---------- Fotos del local ---------- */
+  .venue-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin: 14px 0 6px; }
+  .venue-ph{
+    aspect-ratio: 4/3; border-radius: 16px; display:flex; align-items:center; justify-content:center;
+    color: rgba(255,255,255,.9); box-shadow: var(--shadow); overflow:hidden;
+  }
+  .venue-ph svg{ width:26px; height:26px; }
+  .venue-ph.v1{ background: linear-gradient(145deg, var(--cream-gold), var(--gold)); }
+  .venue-ph.v2{ background: linear-gradient(145deg, var(--blush), var(--pink-light)); }
+  .hero-inner{ text-align:center; padding: 28px 20px 36px; }
+  .hero-inner .brand{ font-family:'Alex Brush', cursive; font-size: clamp(2.4rem, 12vw, 3.4rem); line-height:1.15; color: var(--rose-dark); }
+  .hero-inner .brand-sub{
+    letter-spacing:.2em; text-transform:uppercase; font-size:.62rem; color: var(--gold);
+    font-weight:600; margin-top:12px; padding: 0 10px;
+  }
+  .hero-inner .tagline{ margin: 4px auto 22px; max-width: 320px; color: var(--text); font-size:.94rem; }
+  .hero-inner .socials{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .social-btn{
+    width:40px; height:40px; border-radius:50%; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; color: var(--rose-dark);
+    background: var(--white); flex-shrink:0;
+  }
+  .social-btn svg{ width:17px; height:17px; }
+
+  /* ---------- Lista de tarjetas grandes (navegación principal) ---------- */
+  .nav-cards{ padding: 6px 0 30px; }
+  .card-list{ display:flex; flex-direction:column; gap:12px; }
+  .quick-card{
+    display:flex; align-items:center; gap:12px; background: var(--white); width:100%;
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    border: 1px solid rgba(182,165,133,.18); cursor:pointer; text-align:left;
+    transition: transform .15s ease;
+  }
+  .quick-card:active{ transform: scale(.98); }
+  .quick-card .ic{
+    width:48px; height:48px; border-radius:50%; background: var(--blush);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color: var(--rose-dark);
+  }
+  .quick-card .ic svg{ width:21px; height:21px; }
+  .quick-card .txt{ flex:1; min-width:0; }
+  .quick-card .txt strong{
+    display:block; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--mauve-dark); font-weight:600; margin-bottom:3px;
+  }
+  .quick-card .txt span{ font-size:.78rem; color: var(--taupe); display:block; }
+  .quick-card .arrow{
+    width:30px; height:30px; border-radius:50%; border:1px solid var(--blush); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; color: var(--gold);
+  }
+  .quick-card .arrow svg{ width:15px; height:15px; }
+
+  /* ---------- mini footer dentro del home ---------- */
+  .home-footer{ background: var(--mauve-dark); padding: 40px 0 24px; text-align:center; }
+  .home-footer .foot-title{ font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; color: var(--pink-light); }
+  .home-footer .divider span{ background: rgba(255,255,255,.3); }
+  .home-footer .divider svg{ color: var(--pink-light); }
+  .home-footer .socials{ display:flex; justify-content:center; gap:14px; margin: 18px 0 8px; flex-wrap:wrap; }
+  .home-footer .social-btn{ background: transparent; border-color: var(--taupe); color: var(--cream); }
+  .home-footer .fine{ font-size:.72rem; color: var(--taupe); margin-top: 16px; }
+
+  /* ---------- Generic section ---------- */
+  .section{ padding: 26px 0 56px; }
+  .section.alt{ background: var(--blush); }
+
+  /* ---------- Sobre Andrea ---------- */
+  .about-text p{ margin-bottom: 14px; }
+  .focus-list{ margin-top: 24px; display:flex; flex-direction:column; gap:16px; }
+  .focus-item{ display:flex; gap:12px; align-items:flex-start; }
+  .focus-item .ic{
+    width:38px; height:38px; border-radius:50%; background: var(--cream-gold); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; color: var(--rose-dark);
+  }
+  .focus-item .ic svg{ width:17px; height:17px; }
+  .focus-item strong{ display:block; color: var(--mauve-dark); font-weight:600; font-size:.9rem; margin-bottom:2px; }
+  .focus-item p{ font-size: .82rem; color: var(--text); }
+
+  /* ---------- Equipo ---------- */
+  .team-grid{ display:flex; flex-direction:column; gap:14px; }
+  .team-card{
+    background: var(--white); border-radius: var(--radius); padding: 20px; text-align:left;
+    box-shadow: var(--shadow); border: 1px solid rgba(182,165,133,.18);
+    display:flex; align-items:center; gap:16px;
+  }
+  .avatar-md{
+    width:66px; height:66px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; color: var(--white);
+  }
+  .avatar-md span{ font-family:'Alex Brush', cursive; font-size:1.6rem; }
+  .team-card h3{ font-size:1rem; margin-bottom:2px; }
+  .team-role{ font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color: var(--gold); font-weight:600; margin-bottom:6px; display:block; }
+  .team-card p{ font-size:.82rem; color: var(--text); }
+
+  /* ---------- Galería ---------- */
+  .gallery-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:12px; }
+  .ph{
+    position:relative; border-radius: 16px; overflow:hidden; aspect-ratio: 1/1;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    color: rgba(255,255,255,.9);
+  }
+  .ph svg{ width:26px; height:26px; opacity:.85; }
+  .ph .cap{
+    position:absolute; left:0; right:0; bottom:0; padding: 8px 10px; font-size:.7rem;
+    background: linear-gradient(0deg, rgba(74,58,62,.65), transparent); color:#fff; text-align:left;
+  }
+  .ph1{ background: linear-gradient(145deg, var(--rose), var(--pink-light)); }
+  .ph2{ background: linear-gradient(145deg, var(--gold), var(--cream-gold)); }
+  .ph3{ background: linear-gradient(145deg, var(--mauve-dark), var(--rose)); }
+  .ph4{ background: linear-gradient(145deg, var(--taupe), var(--blush)); }
+  .ph5{ background: linear-gradient(145deg, var(--rose-dark), var(--gold)); }
+  .ph6{ background: linear-gradient(145deg, var(--pink-light), var(--taupe)); }
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed; inset:0; background: rgba(74,58,62,.9); z-index:900; display:none;
+    align-items:center; justify-content:center; padding: 24px;
+  }
+  .lightbox.show{ display:flex; }
+  .lightbox-box{ background: var(--cream); border-radius: 18px; padding: 34px 26px; text-align:center; max-width:320px; width:100%; }
+  .lightbox-box svg{ width:40px; height:40px; color: var(--rose-dark); margin:0 auto 14px; }
+  .lightbox-close{ margin-top:18px; }
+
+  /* ---------- Servicios: tarjetas con foto (como el ejemplo de uñas) ---------- */
+  .service-cards{ display:flex; flex-direction:column; gap:18px; }
+  .service-card{
+    background: var(--white); border-radius: var(--radius); overflow:hidden;
+    box-shadow: var(--shadow); border: 1px solid rgba(182,165,133,.18);
+  }
+  .service-card .sv-photo{
+    width:100%; aspect-ratio: 16/9; display:flex; align-items:center; justify-content:center; color: rgba(255,255,255,.9);
+  }
+  .service-card .sv-photo svg{ width:28px; height:28px; }
+  .service-card .sv-body{ padding: 18px; }
+  .service-card .sv-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 10px; margin-bottom:6px; }
+  .service-card h3{ font-size:1.02rem; }
+  .service-card .sv-price{ font-weight:600; color: var(--rose-dark); white-space:nowrap; }
+  .service-card p.sv-desc{ font-size:.84rem; color: var(--taupe); margin-bottom:14px; }
+  .sv-checks{ display:flex; flex-direction:column; gap:6px; margin-bottom:18px; }
+  .sv-checks li{ display:flex; gap:8px; align-items:flex-start; font-size:.84rem; }
+  .sv-checks svg{ width:15px; height:15px; color: var(--rose-dark); flex-shrink:0; margin-top:3px; }
+  .price-note{ margin-top:20px; font-size:.8rem; color: var(--taupe); text-align:center; }
+
+  /* ---------- Turno ---------- */
+  .turno-steps{ display:flex; flex-direction:column; gap:14px; margin-bottom:30px; }
+  .step{ display:flex; gap:14px; align-items:flex-start; background: var(--white); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); }
+  .step .num{
+    width:32px; height:32px; border-radius:50%; background: var(--rose-dark); color:#fff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-weight:600; font-size:.9rem;
+  }
+  .step div{ min-width:0; }
+  .step strong{ display:block; color: var(--mauve-dark); margin-bottom:4px; }
+  .step p{ font-size:.85rem; }
+
+  .turno-form{
+    background: var(--white); border-radius: var(--radius); padding: 22px 18px; box-shadow: var(--shadow);
+    display:flex; flex-direction:column; gap:16px; margin-bottom: 24px;
+  }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field label{ font-size:.82rem; font-weight:600; color: var(--mauve-dark); }
+  .field input, .field select{
+    padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--taupe); width:100%;
+    font-family:'Jost', sans-serif; font-size:.95rem; background: var(--cream); color: var(--text);
+  }
+  .field input:focus, .field select:focus{ outline:none; border-color: var(--rose-dark); }
+  .turno-cta{ display:flex; flex-direction:column; gap:12px; }
+
+  /* ---------- Contacto ---------- */
+  .contact-card{ background: var(--white); border-radius: var(--radius); padding:22px; box-shadow: var(--shadow); margin-bottom:20px; }
+  .contact-row{ display:flex; gap:14px; align-items:flex-start; padding: 12px 0; border-bottom: 1px solid var(--blush); }
+  .contact-row:last-child{ border-bottom:none; }
+  .contact-row .ic{
+    width:38px; height:38px; border-radius:50%; background: var(--cream-gold); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; color: var(--rose-dark);
+  }
+  .contact-row .ic svg{ width:17px; height:17px; }
+  .contact-row strong{ display:block; color: var(--mauve-dark); font-size:.9rem; }
+  .contact-row span{ font-size:.85rem; color: var(--text); }
+  .contact-socials{ display:flex; justify-content:center; gap:14px; margin: 22px 0; }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .float-wsp{
+    position: fixed; bottom: 20px; right: max(20px, calc((100vw - 460px) / 2 + 20px));
+    width: 54px; height:54px; border-radius:50%;
+    background: #25D366; color:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25); z-index: 300;
+  }
+  .float-wsp svg{ width:26px; height:26px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ===================== TOPBAR (persistente en todas las pantallas) ===================== -->
+  <header class="topbar">
+    <button class="back-btn" id="backBtn" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <span class="topbar-title is-logo" id="topbarTitle">La Pestañería</span>
+    <span class="topbar-spacer"></span>
+  </header>
+
+  <!-- ===================== PANTALLA: INICIO ===================== -->
+  <section class="screen active" id="screen-home">
+
+    <!-- EDITAR: foto de Andrea en PNG SIN FONDO. Cuando la tengas, reemplazá el
+         <div class="cutout-placeholder">...</div> completo por:
+         <img src="img/andrea-portada.png" class="cutout-img" alt="Andrea Vergara"> -->
+    <div class="cutout-stage hero-bg">
+      <span class="deco-eye deco-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></span>
+      <span class="deco-eye deco-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></span>
+      <div class="stage-blob"></div>
+      <div class="cutout-placeholder">
+        <svg viewBox="0 0 100 140" fill="currentColor"><circle cx="50" cy="35" r="24"/><path d="M10 132c0-34 18-58 40-58s40 24 40 58v6H10Z"/></svg>
+      </div>
+      <span class="ph-tag">Foto de Andrea sin fondo (PNG) — reemplazar</span>
+    </div>
+
+    <div class="hero-inner">
+      <h1 class="brand">La Pestañería</h1>
+      <p class="brand-sub">Beauty Studio · by Andrea Vergara</p>
+      <div class="divider">
+        <span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg>
+        <span></span>
+      </div>
+      <!-- EDITAR: tagline principal -->
+      <p class="tagline">Realzá tu mirada con extensiones de pestañas, lifting y diseño de cejas hechos a tu medida.</p>
+
+      <div class="socials">
+        <!-- EDITAR: enlaces reales de redes -->
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        </a>
+        <a href="#" class="social-btn" id="heroWspLink" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-1.4-.7-2.3-1.3-3.2-2.8-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3Z"/></svg>
+        </a>
+        <a href="#" class="social-btn" data-screen="screen-contacto" aria-label="Ubicación">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===================== LISTA DE TARJETAS GRANDES (nav principal) ===================== -->
+    <div class="nav-cards">
+      <div class="container">
+        <div class="card-list">
+          <button type="button" class="quick-card" data-screen="screen-nosotras">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 1 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></span>
+            <span class="txt"><strong>Sobre Andrea</strong><span>Conocé a la fundadora y en qué se enfoca el estudio</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
+          <button type="button" class="quick-card" data-screen="screen-equipo">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6M15 21c0-2.5-1-4.5-2.7-5.7A6 6 0 0 1 22 21"/></svg></span>
+            <span class="txt"><strong>Nuestro equipo</strong><span>Las profesionales detrás de cada trabajo</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
+          <button type="button" class="quick-card" data-screen="screen-galeria">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5-9 9"/></svg></span>
+            <span class="txt"><strong>Galería de trabajos</strong><span>Mirá resultados reales de nuestros servicios</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
+          <button type="button" class="quick-card" data-screen="screen-servicios">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 12.6 12 21.2 2.8 12A2 2 0 0 1 2 10.5V4a1 1 0 0 1 1-1h6.5c.5 0 1 .2 1.4.6l9.7 9.7a2 2 0 0 1 0 2.7Z"/><circle cx="7" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+            <span class="txt"><strong>Servicios y precios</strong><span>Toda la lista de precios actualizada</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
+          <button type="button" class="quick-card" data-screen="screen-turno">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <span class="txt"><strong>Sacar turno</strong><span>Reservá tu lugar y abonás la seña online</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
+          <button type="button" class="quick-card" data-screen="screen-contacto">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <span class="txt"><strong>Ubicación y contacto</strong><span>Dónde estamos y cómo escribirnos</span></span>
+            <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== MINI FOOTER (conectate), como en el ejemplo ===================== -->
+    <div class="home-footer">
+      <div class="container">
+        <p class="foot-title">Conectate</p>
+        <div class="divider"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><span></span></div>
+        <div class="socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+          <a href="#" class="social-btn" id="footerWspLink" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-1.4-.7-2.3-1.3-3.2-2.8-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3Z"/></svg>
+          </a>
+          <a href="#" class="social-btn" data-screen="screen-contacto" aria-label="Ubicación">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </a>
+        </div>
+        <p class="fine">© 2026 La Pestañería — Beauty Studio by Andrea Vergara.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: SOBRE ANDREA ===================== -->
+  <section class="screen" id="screen-nosotras">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Sobre la fundadora</span>
+        <h2 class="section-title">Andrea Vergara</h2>
+
+        <!-- EDITAR: foto de Andrea en PNG SIN FONDO. Reemplazá el
+             <div class="cutout-placeholder">...</div> completo por:
+             <img src="img/andrea.png" class="cutout-img" alt="Andrea Vergara"> -->
+        <div class="cutout-stage compact">
+          <div class="stage-blob"></div>
+          <div class="cutout-placeholder">
+            <svg viewBox="0 0 100 140" fill="currentColor"><circle cx="50" cy="35" r="24"/><path d="M10 132c0-34 18-58 40-58s40 24 40 58v6H10Z"/></svg>
+          </div>
+          <span class="ph-tag">Foto de Andrea sin fondo (PNG) — reemplazar</span>
+        </div>
+
+        <div class="about-text">
+          <!-- EDITAR: bio real de Andrea (contá su historia, formación, años de experiencia, etc.) -->
+          <p>Soy Andrea, fundadora de La Pestañería. Hace más de 6 años me especializo en el mundo de las pestañas y cejas, formándome constantemente para ofrecer siempre las técnicas más seguras y con mejor resultado.</p>
+          <p>Creé este espacio para que cada clienta se sienta cómoda, escuchada y salga con una mirada que refleje su propia esencia. Cada trabajo se piensa a medida: la forma del ojo, el estilo de vida y lo que a vos te hace sentir más segura.</p>
+          <p>Me capacité con instructoras referentes del rubro y sigo formándome todos los años para traerte las técnicas más nuevas y seguras del mercado.</p>
+
+          <h3 style="margin-top:22px;font-size:1.05rem;">¿En qué nos enfocamos?</h3>
+          <div class="focus-list">
+            <div class="focus-item">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <div><strong>Extensiones</strong><p>Pelo a pelo, ruso e híbrido, 100% personalizadas.</p></div>
+            </div>
+            <div class="focus-item">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12c2-4 5-6 8-6s6 2 8 6"/><path d="M6 14c1.5 2 3.5 3 6 3s4.5-1 6-3"/></svg></span>
+              <div><strong>Lifting &amp; tinte</strong><p>Curvatura natural que dura semanas.</p></div>
+            </div>
+            <div class="focus-item">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15c2-6 5-9 9-9M21 15c-2-6-5-9-9-9"/></svg></span>
+              <div><strong>Diseño de cejas</strong><p>Armado, henna y laminado.</p></div>
+            </div>
+            <div class="focus-item">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg></span>
+              <div><strong>Atención personalizada</strong><p>Higiene y productos de calidad.</p></div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:26px;font-size:1.05rem;">Nuestro espacio</h3>
+          <p style="font-size:.85rem;color:var(--taupe);margin:4px 0 4px;">Así es el lugar donde te vamos a recibir.</p>
+          <div class="venue-grid">
+            <!-- EDITAR: reemplazar cada .venue-ph por <img src="img/local-1.jpg" alt="..."> -->
+            <div class="venue-ph v1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/></svg></div>
+            <div class="venue-ph v2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><circle cx="9" cy="9" r="1.5"/><path d="m20 15-5-5-8 8"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: EQUIPO ===================== -->
+  <section class="screen" id="screen-equipo">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Nuestro equipo</span>
+        <h2 class="section-title">Las chicas de La Pestañería</h2>
+        <p class="section-sub">Además de Andrea, contamos con un equipo de lash artists formadas por ella, cada una con su especialidad.</p>
+
+        <div class="team-grid">
+          <!-- EDITAR: nombres, fotos y bios reales del equipo -->
+          <div class="team-card">
+            <div class="avatar-md" style="background:linear-gradient(145deg, var(--rose-dark), var(--gold));"><span>AV</span></div>
+            <div>
+              <h3>Andrea Vergara</h3>
+              <span class="team-role">Fundadora · Lash Artist Senior</span>
+              <p>Formadora del equipo, especialista en todas las técnicas del estudio.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar-md" style="background:linear-gradient(145deg, var(--rose), var(--pink-light));"><span>CR</span></div>
+            <div>
+              <h3>Camila Ruiz</h3>
+              <span class="team-role">Volumen ruso</span>
+              <p>Especialista en volumen ruso y megavolumen.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar-md" style="background:linear-gradient(145deg, var(--gold), var(--cream-gold));"><span>SM</span></div>
+            <div>
+              <h3>Sofía Medina</h3>
+              <span class="team-role">Lifting &amp; cejas</span>
+              <p>Lifting de pestañas y diseño de cejas con henna.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="avatar-md" style="background:linear-gradient(145deg, var(--mauve-dark), var(--rose));"><span>VT</span></div>
+            <div>
+              <h3>Valentina Torres</h3>
+              <span class="team-role">Clásicas &amp; retiro</span>
+              <p>Extensiones clásicas y retiro seguro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: GALERÍA ===================== -->
+  <section class="screen" id="screen-galeria">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Portfolio</span>
+        <h2 class="section-title">Galería de trabajos</h2>
+        <p class="section-sub">Una muestra de nuestros trabajos. Reemplazá estos recuadros por fotos reales cuando las tengas.</p>
+
+        <div class="gallery-grid">
+          <!-- EDITAR: reemplazar cada .ph por <img src="img/xxx.jpg" alt="..."> -->
+          <div class="ph ph1" data-label="Volumen ruso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="cap">Volumen ruso</span></div>
+          <div class="ph ph2" data-label="Lifting de pestañas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12c2-4 5-6 8-6s6 2 8 6"/></svg><span class="cap">Lifting de pestañas</span></div>
+          <div class="ph ph3" data-label="Extensión clásica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="cap">Extensión clásica</span></div>
+          <div class="ph ph4" data-label="Diseño de cejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 15c2-6 5-9 9-9M21 15c-2-6-5-9-9-9"/></svg><span class="cap">Diseño de cejas</span></div>
+          <div class="ph ph5" data-label="Volumen híbrido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span class="cap">Volumen híbrido</span></div>
+          <div class="ph ph6" data-label="Antes y después"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m21 15-5-5-9 9"/><circle cx="9" cy="9" r="2"/></svg><span class="cap">Antes y después</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: SERVICIOS Y PRECIOS ===================== -->
+  <section class="screen" id="screen-servicios">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Lista de precios</span>
+        <h2 class="section-title">Servicios y precios</h2>
+        <p class="section-sub">Precios de ejemplo — actualizalos según tus valores reales.</p>
+
+        <div class="service-cards">
+          <!-- EDITAR: nombres, descripciones, precios y fotos reales -->
+          <div class="service-card">
+            <div class="sv-photo ph1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div class="sv-body">
+              <div class="sv-head"><h3>Volumen ruso</h3><span class="sv-price">$25.000</span></div>
+              <p class="sv-desc">Máximo volumen y densidad, 100% personalizable.</p>
+              <ul class="sv-checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Variedad de curvaturas</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Productos de calidad</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Duración garantizada</li>
+              </ul>
+              <button type="button" class="btn btn-primary" data-screen="screen-turno">Reservar ahora</button>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="sv-photo ph3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div class="sv-body">
+              <div class="sv-head"><h3>Extensión clásica pelo a pelo</h3><span class="sv-price">$18.000</span></div>
+              <p class="sv-desc">Look natural, una extensión por pestaña.</p>
+              <ul class="sv-checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Efecto natural</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Ideal para uso diario</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Cuidado de la pestaña natural</li>
+              </ul>
+              <button type="button" class="btn btn-primary" data-screen="screen-turno">Reservar ahora</button>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="sv-photo ph2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12c2-4 5-6 8-6s6 2 8 6"/></svg></div>
+            <div class="sv-body">
+              <div class="sv-head"><h3>Lifting de pestañas + tinte</h3><span class="sv-price">$12.000</span></div>
+              <p class="sv-desc">Curvatura y color natural, sin extensiones.</p>
+              <ul class="sv-checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Dura 6 a 8 semanas</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Sin mantenimiento diario</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Apto pestañas cortas</li>
+              </ul>
+              <button type="button" class="btn btn-primary" data-screen="screen-turno">Reservar ahora</button>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="sv-photo ph4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 15c2-6 5-9 9-9M21 15c-2-6-5-9-9-9"/></svg></div>
+            <div class="sv-body">
+              <div class="sv-head"><h3>Diseño de cejas con henna</h3><span class="sv-price">$8.000</span></div>
+              <p class="sv-desc">Armado + henna + depilación.</p>
+              <ul class="sv-checks">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Diseño a medida del rostro</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Color natural</li>
+              </ul>
+              <button type="button" class="btn btn-primary" data-screen="screen-turno">Reservar ahora</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="price-note">Retoque (15-20 días) $10.000 · Retiro de extensiones $5.000 · Todos los servicios incluyen una seña que se descuenta del valor final.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: SACAR TURNO ===================== -->
+  <section class="screen" id="screen-turno">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Reservá tu lugar</span>
+        <h2 class="section-title">Sacá tu turno en 3 pasos</h2>
+        <p class="section-sub">Completá tus datos, aboná la seña por MercadoPago y enviános el comprobante por WhatsApp.</p>
+
+        <div class="turno-steps">
+          <div class="step">
+            <span class="num">1</span>
+            <div><strong>Elegí tu servicio</strong><p>Mirá la lista de precios y decidí qué te querés hacer.</p></div>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <div><strong>Aboná la seña</strong><p>Reservá tu turno pagando la seña por MercadoPago.</p></div>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <div><strong>Enviá el comprobante</strong><p>Mandanos por WhatsApp el comprobante y confirmamos tu turno.</p></div>
+          </div>
+        </div>
+
+        <form class="turno-form" id="turnoForm">
+          <div class="field">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" placeholder="Ej: Rocío Gómez" required>
+          </div>
+          <div class="field">
+            <label for="servicio">Servicio</label>
+            <select id="servicio" required>
+              <option value="">Elegí un servicio</option>
+              <option>Extensión clásica pelo a pelo</option>
+              <option>Volumen ruso</option>
+              <option>Volumen híbrido</option>
+              <option>Lifting de pestañas + tinte</option>
+              <option>Diseño de cejas con henna</option>
+              <option>Retoque (15-20 días)</option>
+              <option>Retiro de extensiones</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha y horario preferido</label>
+            <input type="text" id="fecha" placeholder="Ej: Viernes por la tarde">
+          </div>
+
+          <div class="turno-cta">
+            <a href="#" class="btn btn-outline btn-lg" id="mpBtn" target="_blank" rel="noopener">
+              Pagar seña con MercadoPago
+            </a>
+            <button type="submit" class="btn btn-primary btn-lg" id="wspBtn">
+              Enviar comprobante por WhatsApp
+            </button>
+          </div>
+        </form>
+        <p class="price-note">Al enviar el comprobante te vamos a confirmar el turno por WhatsApp a la brevedad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: UBICACIÓN Y CONTACTO ===================== -->
+  <section class="screen" id="screen-contacto">
+    <div class="section">
+      <div class="container">
+        <span class="eyebrow">Contacto</span>
+        <h2 class="section-title">Ubicación y contacto</h2>
+        <p class="section-sub">Escribinos o visitanos, va a ser un placer atenderte.</p>
+
+        <div class="contact-card">
+          <!-- EDITAR: dirección, horarios y teléfono reales -->
+          <div class="contact-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div><strong>Dirección</strong><span id="footerAddrText">Av. Ejemplo 1234, Ciudad</span></div>
+          </div>
+          <div class="contact-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <div><strong>Horarios</strong><span>Lunes a sábados de 10 a 19 hs</span></div>
+          </div>
+          <div class="contact-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Z"/></svg></span>
+            <div><strong>WhatsApp</strong><span id="footerWspText">+54 9 11 0000-0000</span></div>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-primary btn-lg" id="contactWspBtn" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+
+        <div class="contact-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.app-shell -->
+
+<a href="#" class="float-wsp" id="floatWsp" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-1.4-.7-2.3-1.3-3.2-2.8-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<!-- Lightbox simple para la galería -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <h3 id="lightboxTitle">Foto</h3>
+    <p style="font-size:.85rem;color:var(--taupe);margin-top:6px;">Reemplazá este recuadro por la foto real del trabajo terminado.</p>
+    <button class="btn btn-outline lightbox-close btn-auto" id="lightboxClose">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     CONFIGURACIÓN — EDITAR ESTOS DOS VALORES CON LOS DATOS REALES
+     ============================================================ */
+  const WHATSAPP_NUMBER = "5491100000000"; // código de país + área + número, sin espacios ni "+"
+  const MERCADOPAGO_LINK = "https://mpago.la/TU-LINK-AQUI"; // link de pago o alias de MercadoPago
+
+  // --- Links de WhatsApp / MercadoPago genéricos ---
+  const baseWspUrl = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  const defaultMsg = '¡Hola! Quiero consultar por un turno en La Pestañería 💕';
+
+  document.getElementById('heroWspLink').href = baseWspUrl(defaultMsg);
+  document.getElementById('footerWspLink').href = baseWspUrl(defaultMsg);
+  document.getElementById('floatWsp').href = baseWspUrl(defaultMsg);
+  document.getElementById('contactWspBtn').href = baseWspUrl(defaultMsg);
+  document.getElementById('mpBtn').href = MERCADOPAGO_LINK;
+
+  // --- Formulario de turno: arma el mensaje de WhatsApp con los datos cargados ---
+  document.getElementById('turnoForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const servicio = document.getElementById('servicio').value;
+    const fecha = document.getElementById('fecha').value.trim();
+
+    let msg = `¡Hola! Soy ${nombre}.`;
+    if(servicio) msg += ` Quiero reservar un turno para "${servicio}"`;
+    if(fecha) msg += ` para el ${fecha}`;
+    msg += `. Ya aboné la seña por MercadoPago, les comparto el comprobante 👇`;
+
+    window.open(baseWspUrl(msg), '_blank');
+  });
+
+  // --- Navegación por pantallas ---
+  const screens = document.querySelectorAll('.screen');
+  const topbarTitle = document.getElementById('topbarTitle');
+  const backBtn = document.getElementById('backBtn');
+
+  const titles = {
+    'screen-home': 'La Pestañería',
+    'screen-nosotras': 'Sobre Andrea',
+    'screen-equipo': 'Nuestro equipo',
+    'screen-galeria': 'Galería de trabajos',
+    'screen-servicios': 'Servicios y precios',
+    'screen-turno': 'Sacar turno',
+    'screen-contacto': 'Ubicación y contacto'
+  };
+
+  function showScreen(id, pushState){
+    if(pushState === undefined) pushState = true;
+    if(!document.getElementById(id)) id = 'screen-home';
+    screens.forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    if(id === 'screen-home'){
+      topbarTitle.textContent = 'La Pestañería';
+      topbarTitle.classList.add('is-logo');
+      backBtn.style.visibility = 'hidden';
+    } else {
+      topbarTitle.textContent = titles[id] || '';
+      topbarTitle.classList.remove('is-logo');
+      backBtn.style.visibility = 'visible';
+    }
+    window.scrollTo(0, 0);
+    if(pushState) history.pushState({ screen: id }, '', '#' + id.replace('screen-',''));
+  }
+
+  document.querySelectorAll('[data-screen]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      showScreen(el.dataset.screen);
+    });
+  });
+
+  backBtn.addEventListener('click', () => showScreen('screen-home'));
+
+  window.addEventListener('popstate', (e) => {
+    const id = (e.state && e.state.screen) ? e.state.screen : 'screen-home';
+    showScreen(id, false);
+  });
+
+  // Al cargar la página, si el link tiene un #hash, abre esa pantalla directamente
+  const initialId = location.hash ? 'screen-' + location.hash.slice(1) : 'screen-home';
+  showScreen(document.getElementById(initialId) ? initialId : 'screen-home', false);
+
+  // --- Lightbox de galería ---
+  const lightbox = document.getElementById('lightbox');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  document.querySelectorAll('.ph').forEach(el => {
+    el.addEventListener('click', () => {
+      lightboxTitle.textContent = el.dataset.label || 'Foto';
+      lightbox.classList.add('show');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('show'));
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) lightbox.classList.remove('show'); });
+</script>
+
+</body>
+</html>
